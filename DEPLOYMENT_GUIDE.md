@@ -73,16 +73,30 @@ git push
 - Select your repository (`YOUR_REPO_NAME`)
 
 ### 4. Configure Build Settings
-- **Framework preset:** Select "Vite"
-- **Build command:** `npm run build`
-- **Build output directory:** `dist`
-- **Root directory (advanced):** `/` (or leave blank)
-- **Environment variables:** Add any if needed
+⚠️ **IMPORTANT: Use these exact settings:**
+
+| Setting | Value |
+|---------|-------|
+| **Framework preset** | None |
+| **Build command** | `npm run build` |
+| **Build output directory** | `dist` |
+| **Deploy command** | (LEAVE EMPTY - VERY IMPORTANT!) |
 
 ### 5. Deploy
 - Click **"Save and Deploy"**
 - Cloudflare automatically builds and deploys
-- Your site is live in ~2-3 minutes! 🎉
+- Your site is live in ~3-5 minutes! 🎉
+
+---
+
+## ⚠️ CRITICAL: Deploy Command Must Be EMPTY
+
+**DO NOT** set any deploy command. Leave it completely blank!
+
+**Why?** 
+- Cloudflare Pages auto-deploys from `dist/` folder
+- Wrangler (workers deployment) is NOT needed
+- Empty deploy command = Cloudflare Pages mode
 
 ---
 
@@ -96,7 +110,7 @@ git push
 4. Cloudflare automatically:
    - Detects the push
    - Runs `npm run build`
-   - Deploys to live URL
+   - Deploys from `dist/` folder to live URL
 
 **No manual deployment steps needed!**
 
@@ -120,26 +134,33 @@ After deployment, you'll get:
 - [ ] Logo shows in navbar
 - [ ] Images load
 - [ ] No console errors
+- [ ] Build status shows "Success" (green ✓)
 
 ---
 
 ## 🐛 Troubleshooting
 
-### Build fails
-```bash
-# Clear and rebuild locally
-rm -rf dist node_modules package-lock.json
-npm install
-npm run build
-```
+### Build fails with "workers-site" error
+✅ **Fix:** Remove any deploy command in Cloudflare Settings
+- Go to Settings → Build and deployment
+- Clear the "Deploy command" field
+- Leave it EMPTY
+- Save and redeploy
+
+### Build fails with other errors
+1. Check local build works: `npm run build`
+2. If local build fails, fix errors before pushing
+3. Check Cloudflare build logs for details
 
 ### Images not showing
 - Ensure images are in `public/` folder
 - Use correct paths: `/image-name.jpg`
+- Check images pushed to GitHub
 
 ### Logo not loading
 - Check `/public/logo.svg` exists
-- Verify Navbar imports correct path
+- Verify file was git pushed: `git push`
+- Cloudflare syncs from GitHub
 
 ### Site shows old version
 - Clear browser cache (Ctrl+Shift+Delete)
