@@ -1,0 +1,55 @@
+{
+  "hero": [
+    {
+      "name": "hero-1.jpg",
+      "src": "/images/hero/hero-1.jpg",
+      "height": 48050,
+      "width": 63180
+    },
+    {
+      "name": "hero-2.jpg",
+      "src": "/images/hero/hero-2.jpg",
+      "height": 3647,
+      "width": 30809
+    },
+    {
+      "name": "hero-3.png",
+      "src": "/images/hero/hero-3.png",
+      "width": 1086,
+      "height": 1448
+    }
+  ],
+  "about": [],
+  "products": {
+    "acrylic-board": [],
+    "acrylic-nameplate": [],
+    "led-house-board": [],
+    "led-letter-60-80mm": [],
+    "led-letter-cutting": [],
+    "led-liquid-letter": [],
+    "led-sign-board": [],
+    "wpc-carving": []
+  },
+  "reels": [
+    {
+      "name": "reel-1.mp4",
+      "src": "/reels/reel-1.mp4",
+      "poster": null
+    },
+    {
+      "name": "reel-2.mp4",
+      "src": "/reels/reel-2.mp4",
+      "poster": null
+    },
+    {
+      "name": "reel-3.mp4",
+      "src": "/reels/reel-3.mp4",
+      "poster": null
+    },
+    {
+      "name": "reel-4.mp4",
+      "src": "/reels/reel-4.mp4",
+      "poster": null
+    }
+  ]
+}
