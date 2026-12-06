@@ -21,14 +21,130 @@
   ],
   "about": [],
   "products": {
-    "acrylic-board": [],
-    "acrylic-nameplate": [],
-    "led-house-board": [],
-    "led-letter-60-80mm": [],
-    "led-letter-cutting": [],
-    "led-liquid-letter": [],
-    "led-sign-board": [],
-    "wpc-carving": []
+    "acrylic-board": [
+      {
+        "name": "product-1.jpg",
+        "src": "/images/products/acrylic-board/product-1.jpg",
+        "height": 35650,
+        "width": 33901
+      },
+      {
+        "name": "product-2.jpg",
+        "src": "/images/products/acrylic-board/product-2.jpg",
+        "height": 20383,
+        "width": 61463
+      }
+    ],
+    "acrylic-nameplate": [
+      {
+        "name": "Joshi Family Entryway Plaque-2.png",
+        "src": "/images/products/acrylic-nameplate/Joshi%20Family%20Entryway%20Plaque-2.png",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "name": "श्रीकृपा Gold Lotus Nameplate-1.png",
+        "src": "/images/products/acrylic-nameplate/%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%BE%20Gold%20Lotus%20Nameplate-1.png",
+        "width": 1448,
+        "height": 1086
+      }
+    ],
+    "led-house-board": [
+      {
+        "name": "Glowing Ganpati Entrance Sign-1.png",
+        "src": "/images/products/led-house-board/Glowing%20Ganpati%20Entrance%20Sign-1.png",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "name": "Illuminated Kulkarni Residence Signage-2.png",
+        "src": "/images/products/led-house-board/Illuminated%20Kulkarni%20Residence%20Signage-2.png",
+        "width": 1448,
+        "height": 1086
+      }
+    ],
+    "led-letter-60-80mm": [
+      {
+        "name": "Glowing Red M and R Workshop Letters-1.png",
+        "src": "/images/products/led-letter-60-80mm/Glowing%20Red%20M%20and%20R%20Workshop%20Letters-1.png",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "name": "Illuminated N and V Workshop Signage-2.png",
+        "src": "/images/products/led-letter-60-80mm/Illuminated%20N%20and%20V%20Workshop%20Signage-2.png",
+        "width": 1448,
+        "height": 1086
+      }
+    ],
+    "led-letter-cutting": [
+      {
+        "name": "Illuminated Siddhivinayak Grocery Storefront.png",
+        "src": "/images/products/led-letter-cutting/Illuminated%20Siddhivinayak%20Grocery%20Storefront.png",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "name": "krishna-led-letter-cutting-hd (1).jpg",
+        "src": "/images/products/led-letter-cutting/krishna-led-letter-cutting-hd%20(1).jpg",
+        "height": 2400,
+        "width": 3200
+      },
+      {
+        "name": "आरोग्य फार्मसी LED Storefront.png",
+        "src": "/images/products/led-letter-cutting/%E0%A4%86%E0%A4%B0%E0%A5%8B%E0%A4%97%E0%A5%8D%E0%A4%AF%20%E0%A4%AB%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%B8%E0%A5%80%20LED%20Storefront.png",
+        "width": 1448,
+        "height": 1086
+      }
+    ],
+    "led-liquid-letter": [
+      {
+        "name": "Frosty Scoop Neon Storefront Sign-1.png",
+        "src": "/images/products/led-liquid-letter/Frosty%20Scoop%20Neon%20Storefront%20Sign-1.png",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "name": "Glowing Navrang Hindi Signage-2.png",
+        "src": "/images/products/led-liquid-letter/Glowing%20Navrang%20Hindi%20Signage-2.png",
+        "width": 1448,
+        "height": 1086
+      }
+    ],
+    "led-sign-board": [
+      {
+        "name": "Amrit Tea Center at Dusk.png",
+        "src": "/images/products/led-sign-board/Amrit%20Tea%20Center%20at%20Dusk.png",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "name": "led-sign-original.jpg",
+        "src": "/images/products/led-sign-board/led-sign-original.jpg",
+        "height": 1200,
+        "width": 1600
+      },
+      {
+        "name": "Mangalum Bakery Café at Dusk.png",
+        "src": "/images/products/led-sign-board/Mangalum%20Bakery%20Caf%C3%A9%20at%20Dusk.png",
+        "width": 1448,
+        "height": 1086
+      }
+    ],
+    "wpc-carving": [
+      {
+        "name": "CNC Workshop with Intricate Leaf Panel-2.png",
+        "src": "/images/products/wpc-carving/CNC%20Workshop%20with%20Intricate%20Leaf%20Panel-2.png",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "name": "Elegant Home Prayer Altar with Om Mandala-1.png",
+        "src": "/images/products/wpc-carving/Elegant%20Home%20Prayer%20Altar%20with%20Om%20Mandala-1.png",
+        "width": 1448,
+        "height": 1086
+      }
+    ]
   },
   "reels": [
     {
