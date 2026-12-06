@@ -48,8 +48,8 @@ export function About() {
             </div>
             {showCaption && (
               <div className="mt-6 text-center">
-                <p className="text-lg font-bold text-ink">{ownerName || (photo ? '' : '[Owner name]')}</p>
-                <p className="text-sm text-muted">{pick(business.owner.designation)}</p>
+                <p className="text-lg font-bold text-ink">कै.श्री.गणेश अनंत खडके</p>
+                <p className="text-sm text-muted mt-1">संस्थापक, गणेश आर्ट (१९९२)</p>
               </div>
             )}
           </Reveal>
@@ -60,11 +60,14 @@ export function About() {
           <p className="mt-5 inline-flex items-center rounded-md border border-accent/40 bg-white px-3 py-1 text-sm font-semibold text-accent">
             {t.about.since}
           </p>
-          <div className="mt-6 max-w-xl space-y-4 text-base text-ink/85 sm:text-lg">
+          <div className="mt-6 max-w-3xl space-y-5 text-base text-ink/85 sm:text-lg leading-relaxed">
             <p>{t.about.p1}</p>
             <p>{t.about.p2}</p>
+            <p>{t.about.p3}</p>
+            <p>{t.about.p4}</p>
+            <p>{t.about.p5}</p>
           </div>
-          <ul className="mt-6 space-y-3">
+          <ul className="mt-8 space-y-3">
             {t.about.points.map((p) => (
               <li key={p} className="flex items-start gap-3 text-[0.98rem] font-medium text-ink">
                 <Check size={18} className="mt-1.5 shrink-0 text-accent" aria-hidden="true" />
