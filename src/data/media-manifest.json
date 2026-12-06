@@ -19,7 +19,14 @@
       "height": 1448
     }
   ],
-  "about": [],
+  "about": [
+    {
+      "name": "c952708d-675b-40dd-bbea-4b031026aeb5.png",
+      "src": "/images/about/c952708d-675b-40dd-bbea-4b031026aeb5.png",
+      "width": 1024,
+      "height": 1536
+    }
+  ],
   "products": {
     "acrylic-board": [
       {
