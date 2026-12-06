@@ -12,101 +12,40 @@ import { Lightbox } from './Lightbox'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
-const ASPECT = 'aspect-square sm:aspect-[4/3]'
+const ASPECT = 'aspect-[4/3]'
 
-/* ---------- Category dropdown ---------- */
-function CategoryDropdown({ value, onChange }: { value: Category; onChange: (c: Category) => void }) {
+/* ---------- Category buttons (animated) ---------- */
+function CategoryButtons({ value, onChange }: { value: Category; onChange: (c: Category) => void }) {
   const { t } = useLang()
-  const [open, setOpen] = useState(false)
-  const rootRef = useRef<HTMLDivElement>(null)
-  const listRef = useRef<HTMLDivElement>(null)
   const options: { id: Category; label: string }[] = [
     { id: 'led', label: t.products.led },
     { id: 'nonled', label: t.products.nonled },
   ]
-  const current = options.find((o) => o.id === value) ?? options[0]
-
-  useEffect(() => {
-    if (!open) return
-    const onDown = (e: MouseEvent | TouchEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false)
-    }
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
-    document.addEventListener('mousedown', onDown)
-    document.addEventListener('touchstart', onDown)
-    document.addEventListener('keydown', onKey)
-    const selected = listRef.current?.querySelector<HTMLElement>('[aria-selected="true"]')
-    selected?.focus()
-    return () => {
-      document.removeEventListener('mousedown', onDown)
-      document.removeEventListener('touchstart', onDown)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [open])
-
-  const onListKey = (e: React.KeyboardEvent) => {
-    const el = document.activeElement as HTMLElement | null
-    if (!el) return
-    if (e.key === 'ArrowDown') {
-      e.preventDefault()
-      ;(el.nextElementSibling as HTMLElement | null)?.focus()
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault()
-      ;(el.previousElementSibling as HTMLElement | null)?.focus()
-    }
-  }
 
   return (
-    <div ref={rootRef} className="relative w-full sm:w-72">
-      <button
-        type="button"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-label={`${t.products.categoryLabel}: ${current.label}`}
-        onClick={() => setOpen((o) => !o)}
-        className="flex min-h-[3.25rem] w-full items-center justify-between gap-3 rounded-lg border border-line bg-ivory px-4 text-left text-base font-semibold text-ink transition-colors duration-300 hover:border-accent"
-      >
-        <span>{current.label}</span>
-        <ChevronDown
-          size={20}
-          aria-hidden="true"
-          className={`shrink-0 text-accent transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
-        />
-      </button>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            ref={listRef}
-            role="listbox"
-            aria-label={t.products.categoryLabel}
-            onKeyDown={onListKey}
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.2 }}
-            className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-lg border border-line bg-white shadow-lg shadow-ink/5"
-          >
-            {options.map((o) => (
-              <button
-                key={o.id}
-                type="button"
-                role="option"
-                aria-selected={o.id === value}
-                onClick={() => {
-                  onChange(o.id)
-                  setOpen(false)
-                }}
-                className={`flex min-h-[3.25rem] w-full items-center justify-between px-4 text-left text-base font-semibold transition-colors hover:bg-beige ${
-                  o.id === value ? 'bg-beige text-accent' : 'text-ink'
-                }`}
-              >
-                {o.label}
-                {o.id === value && <Check size={18} aria-hidden="true" />}
-              </button>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+    <div className="flex gap-3 w-full sm:w-auto">
+      {options.map((o) => (
+        <motion.button
+          key={o.id}
+          type="button"
+          onClick={() => onChange(o.id)}
+          animate={{
+            y: o.id === value ? [0, -4, 0] : 0,
+          }}
+          transition={{
+            duration: 2,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+          className={`flex-1 sm:flex-none min-h-[3.25rem] px-6 rounded-lg border-2 font-semibold transition-all duration-300 ${
+            o.id === value
+              ? 'border-accent bg-accent text-white shadow-lg shadow-accent/40'
+              : 'border-line bg-ivory text-ink hover:border-accent'
+          }`}
+        >
+          {o.label}
+        </motion.button>
+      ))}
     </div>
   )
 }
@@ -247,7 +186,7 @@ function ProductMedia({
 }
 
 /* ---------- Card ---------- */
-function ProductCard({ product, index, onOpen }: { product: Product; index: number; onOpen: (i: number) => void }) {
+function ProductCard({ product, index, isSelected, onOpen }: { product: Product; index: number; isSelected: boolean; onOpen: (i: number) => void }) {
   const { t } = useLang()
   const wa = useWhatsApp()
   const text = t.productItems[product.slug]
@@ -259,7 +198,10 @@ function ProductCard({ product, index, onOpen }: { product: Product; index: numb
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.5, delay: Math.min(index % 3, 2) * 0.08, ease: 'easeOut' }}
-      className="group flex min-w-0 flex-col"
+      onClick={() => onOpen(0)}
+      className={`group flex min-w-0 flex-col cursor-pointer transition-all duration-300 ${
+        isSelected ? 'ring-2 ring-accent scale-95' : ''
+      }`}
     >
       <ProductMedia images={images} folder={product.slug} alt={text.name} index={index} onOpen={onOpen} />
       <h3 className="mt-3 text-[0.98rem] font-bold leading-snug text-ink sm:text-lg">{text.name}</h3>
@@ -278,10 +220,138 @@ function ProductCard({ product, index, onOpen }: { product: Product; index: numb
 }
 
 /* ---------- Section ---------- */
+/* ---------- Full-screen category modal with slide carousel ---------- */
+function CategoryModal({
+  slug,
+  startIndex,
+  onClose,
+}: {
+  slug: string
+  startIndex: number
+  onClose: () => void
+}) {
+  const { t } = useLang()
+  const wa = useWhatsApp()
+  const text = t.productItems[slug]
+  const images = media.products[slug] ?? []
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true })
+  const [selected, setSelected] = useState(startIndex)
+
+  useEffect(() => {
+    if (!emblaApi) return
+    emblaApi.scrollTo(startIndex)
+    const onSelect = () => setSelected(emblaApi.selectedScrollSnap())
+    emblaApi.on('select', onSelect)
+    onSelect()
+    return () => emblaApi.off('select', onSelect)
+  }, [emblaApi, startIndex])
+
+  if (!text || images.length === 0) return null
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.9, opacity: 0 }}
+        transition={{ duration: 0.3 }}
+        className="w-full max-w-4xl max-h-[90vh] bg-white rounded-lg overflow-hidden flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between gap-4 border-b border-line p-4 sm:p-6">
+          <h2 className="text-lg sm:text-2xl font-bold text-ink">{text.name}</h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="ml-auto p-2 text-muted hover:text-ink transition-colors"
+            aria-label="Close"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Carousel */}
+        <div className="flex-1 overflow-hidden" ref={emblaRef}>
+          <div className="flex h-full">
+            {images.map((img) => (
+              <div key={img.src} className="flex-[0_0_100%] min-w-0 flex items-center justify-center bg-beige">
+                <img
+                  src={img.src}
+                  alt={text.name}
+                  width={img.width}
+                  height={img.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="max-h-[60vh] max-w-full object-contain"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Footer with pagination and buttons */}
+        <div className="border-t border-line p-4 sm:p-6 space-y-4">
+          {/* Pagination dots */}
+          {images.length > 1 && (
+            <div className="flex justify-center gap-2">
+              {images.map((img, i) => (
+                <button
+                  key={img.src}
+                  type="button"
+                  onClick={() => emblaApi?.scrollTo(i)}
+                  className={`h-2 rounded-full transition-all ${
+                    i === selected ? 'w-8 bg-accent' : 'w-2 bg-line hover:bg-muted'
+                  }`}
+                  aria-label={`Go to image ${i + 1}`}
+                />
+              ))}
+            </div>
+          )}
+
+          {/* Buttons */}
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <motion.a
+              href={wa.forProduct(text.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              animate={{ y: [0, -3, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              className="flex items-center justify-center gap-2 min-h-[2.75rem] px-6 bg-accent text-white font-semibold rounded-lg hover:bg-accent-dark transition-colors"
+            >
+              <MessageCircle size={18} />
+              {t.products.enquire}
+            </motion.a>
+            <motion.button
+              type="button"
+              onClick={onClose}
+              animate={{ y: [0, -3, 0] }}
+              transition={{ duration: 2, repeat: Infinity, delay: 0.1 }}
+              className="flex items-center justify-center gap-2 min-h-[2.75rem] px-6 border-2 border-ink text-ink font-semibold rounded-lg hover:bg-beige transition-colors"
+            >
+              Close
+            </motion.button>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  )
+}
+
 export function Products() {
   const { t } = useLang()
   const wa = useWhatsApp()
   const [category, setCategory] = useState<Category>('led')
+  const [selectedCard, setSelectedCard] = useState<{ slug: string; index: number } | null>(null)
   const [box, setBox] = useState<{ slug: string; index: number } | null>(null)
   const items = products.filter((p) => p.category === category)
   const boxText = box ? t.productItems[box.slug] : null
@@ -289,10 +359,10 @@ export function Products() {
 
   return (
     <section id="products" className="scroll-mt-16 bg-white py-16 sm:py-24">
-      <div className="container-x">
+      <div className={`container-x transition-all duration-300 ${selectedCard ? 'blur-sm' : ''}`}>
         <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading label={t.products.label} heading={t.products.heading} sub={t.products.desc} />
-          <CategoryDropdown value={category} onChange={setCategory} />
+          <CategoryButtons value={category} onChange={setCategory} />
         </Reveal>
 
         <AnimatePresence mode="wait">
@@ -305,11 +375,27 @@ export function Products() {
             className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 max-[359px]:grid-cols-1 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8"
           >
             {items.map((p, i) => (
-              <ProductCard key={p.slug} product={p} index={i} onOpen={(idx) => setBox({ slug: p.slug, index: idx })} />
+              <ProductCard
+                key={p.slug}
+                product={p}
+                index={i}
+                isSelected={selectedCard?.slug === p.slug}
+                onOpen={(idx) => setSelectedCard({ slug: p.slug, index: idx })}
+              />
             ))}
           </motion.div>
         </AnimatePresence>
       </div>
+
+      <AnimatePresence>
+        {selectedCard && (
+          <CategoryModal
+            slug={selectedCard.slug}
+            startIndex={selectedCard.index}
+            onClose={() => setSelectedCard(null)}
+          />
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {box && boxText && boxImages.length > 0 && (
