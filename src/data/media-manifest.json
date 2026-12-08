@@ -34,10 +34,34 @@
   ],
   "heroMobile": [
     {
+      "name": "hero-1.jpg",
+      "src": "/images/hero/mobile/hero-1.jpg",
+      "height": 58895,
+      "width": 63616
+    },
+    {
+      "name": "hero-2.jpg",
+      "src": "/images/hero/mobile/hero-2.jpg",
+      "height": 62253,
+      "width": 57336
+    },
+    {
       "name": "hero-3.jpg",
       "src": "/images/hero/mobile/hero-3.jpg",
       "height": 40443,
       "width": 57311
+    },
+    {
+      "name": "hero-4.jpg",
+      "src": "/images/hero/mobile/hero-4.jpg",
+      "height": 23551,
+      "width": 58307
+    },
+    {
+      "name": "hero-5.jpg",
+      "src": "/images/hero/mobile/hero-5.jpg",
+      "height": 57564,
+      "width": 62254
     }
   ],
   "about": [
