@@ -92,7 +92,11 @@ export function Hero() {
       onPointerDown={onPointerDown}
       onPointerUp={endPointer}
       onPointerCancel={endPointer}
-      style={{ opacity: 1 }}
+      style={{ 
+        opacity: 1,
+        minHeight: isMobile ? '100vh' : '100vh',
+        height: isMobile ? 'auto' : '100vh'
+      }}
     >
       {/* Background slideshow */}
       <div className="absolute inset-0" style={{ opacity: 1 }}>
@@ -157,10 +161,12 @@ export function Hero() {
           position: 'relative',
           zIndex: 10,
           opacity: 1,
-          padding: isMobile ? '16px' : '40px',
+          padding: isMobile ? '60px 12px 80px 12px' : '40px',
           WebkitFontSmoothing: 'antialiased',
           MozOsxFontSmoothing: 'grayscale',
           minHeight: '100%',
+          maxHeight: '100vh',
+          overflowY: isMobile ? 'visible' : 'hidden',
         }}
       >
         {/* Eyebrow - optional on mobile */}
@@ -362,8 +368,11 @@ export function Hero() {
 
       {/* Bottom indicators - Minimal and elegant */}
       <div
-        className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-6 pb-8"
-        style={{ zIndex: 20 }}
+        className="absolute inset-x-0 flex items-center justify-center gap-6"
+        style={{ 
+          zIndex: 20,
+          bottom: isMobile ? '12px' : '32px'
+        }}
       >
         {/* Pagination dots */}
         {count > 1 && (
