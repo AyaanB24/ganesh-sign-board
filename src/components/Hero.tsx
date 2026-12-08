@@ -157,7 +157,7 @@ export function Hero() {
           position: 'relative',
           zIndex: 10,
           opacity: 1,
-          padding: isMobile ? '20px' : '40px',
+          padding: isMobile ? '16px' : '40px',
           WebkitFontSmoothing: 'antialiased',
           MozOsxFontSmoothing: 'grayscale',
           minHeight: '100%',
@@ -192,14 +192,14 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: 'easeOut', delay: 0.1 }}
           style={{
-            fontSize: isMobile ? '34px' : 'clamp(48px, 6vw, 76px)',
+            fontSize: isMobile ? 'clamp(28px, 7vw, 42px)' : 'clamp(48px, 6vw, 76px)',
             fontWeight: 800,
-            lineHeight: isMobile ? 1.2 : 1.1,
+            lineHeight: isMobile ? 1.25 : 1.1,
             color: '#FFFFFF',
             opacity: 1,
             fontFamily: isMarathi ? 'Mukta, sans-serif' : 'Manrope, sans-serif',
-            maxWidth: isMobile ? 'calc(100vw - 32px)' : '920px',
-            margin: '0 auto 20px',
+            maxWidth: isMobile ? 'calc(100vw - 16px)' : '920px',
+            margin: isMobile ? '0 auto 12px' : '0 auto 20px',
             textAlign: 'center',
             wordSpacing: '0.1em',
             WebkitFontSmoothing: 'antialiased',
@@ -207,7 +207,7 @@ export function Hero() {
             textRendering: 'optimizeLegibility',
             letterSpacing: isMarathi ? '0' : '-0.02em',
             textShadow: '0 2px 12px rgba(0, 0, 0, 0.6)',
-            padding: '0 16px',
+            padding: '0 12px',
           }}
         >
           {isMarathi ? (
@@ -231,19 +231,19 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
           style={{
-            fontSize: isMobile ? '16px' : '19px',
+            fontSize: isMobile ? '14px' : '19px',
             fontWeight: 500,
-            lineHeight: 1.7,
+            lineHeight: 1.6,
             color: '#FFFFFF',
             opacity: 0.95,
             fontFamily: isMarathi ? 'Mukta, sans-serif' : 'Manrope, sans-serif',
-            maxWidth: isMobile ? 'calc(100vw - 32px)' : '720px',
-            margin: '0 auto 28px',
+            maxWidth: isMobile ? 'calc(100vw - 16px)' : '720px',
+            margin: isMobile ? '0 auto 16px' : '0 auto 28px',
             textAlign: 'center',
             WebkitFontSmoothing: 'antialiased',
             textShadow: '0 1px 6px rgba(0, 0, 0, 0.5)',
             letterSpacing: isMarathi ? '0.4px' : '0',
-            padding: '0 16px',
+            padding: '0 12px',
           }}
         >
           {t.hero.sub}
@@ -257,14 +257,14 @@ export function Hero() {
           style={{
             display: 'flex',
             flexDirection: isMobile ? 'column' : 'row',
-            gap: isMobile ? '14px' : '18px',
+            gap: isMobile ? '12px' : '18px',
             alignItems: 'center',
             justifyContent: 'center',
-            marginBottom: isMobile ? '24px' : '28px',
+            marginBottom: isMobile ? '20px' : '28px',
             marginTop: '0',
             width: isMobile ? '100%' : 'auto',
-            paddingLeft: isMobile ? '16px' : '0',
-            paddingRight: isMobile ? '16px' : '0',
+            paddingLeft: isMobile ? '12px' : '0',
+            paddingRight: isMobile ? '12px' : '0',
           }}
         >
           {/* Primary CTA Button */}
@@ -279,14 +279,14 @@ export function Hero() {
               alignItems: 'center',
               justifyContent: 'center',
               gap: '8px',
-              height: '52px',
-              paddingLeft: '32px',
-              paddingRight: '32px',
+              height: isMobile ? '48px' : '52px',
+              paddingLeft: isMobile ? '24px' : '32px',
+              paddingRight: isMobile ? '24px' : '32px',
               backgroundColor: '#FFD89B',
               color: '#1A1A1A',
               borderRadius: '10px',
               fontWeight: 700,
-              fontSize: isMobile ? '15px' : '16px',
+              fontSize: isMobile ? '14px' : '16px',
               textDecoration: 'none',
               border: 'none',
               cursor: 'pointer',
@@ -310,7 +310,7 @@ export function Hero() {
             }}
           >
             {t.hero.primary}
-            <ArrowUpRight size={18} strokeWidth={2.5} aria-hidden="true" />
+            <ArrowUpRight size={isMobile ? 16 : 18} strokeWidth={2.5} aria-hidden="true" />
           </motion.a>
 
           {/* Secondary CTA Button */}
@@ -323,15 +323,15 @@ export function Hero() {
               alignItems: 'center',
               justifyContent: 'center',
               gap: '8px',
-              height: '52px',
-              paddingLeft: '32px',
-              paddingRight: '32px',
+              height: isMobile ? '48px' : '52px',
+              paddingLeft: isMobile ? '24px' : '32px',
+              paddingRight: isMobile ? '24px' : '32px',
               backgroundColor: 'rgba(255, 255, 255, 0.15)',
               color: '#FFFFFF',
               border: '2.5px solid #FFFFFF',
               borderRadius: '10px',
               fontWeight: 700,
-              fontSize: isMobile ? '15px' : '16px',
+              fontSize: isMobile ? '14px' : '16px',
               textDecoration: 'none',
               cursor: 'pointer',
               fontFamily: isMarathi ? 'Mukta, sans-serif' : 'Manrope, sans-serif',
