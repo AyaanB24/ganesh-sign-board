@@ -1,34 +1,43 @@
 {
-  "hero": [
+  "hero": [],
+  "heroDesktop": [
     {
       "name": "hero-1.jpg",
-      "src": "/images/hero/hero-1.jpg",
+      "src": "/images/hero/desktop/hero-1.jpg",
       "height": 58895,
       "width": 63616
     },
     {
       "name": "hero-2.jpg",
-      "src": "/images/hero/hero-2.jpg",
+      "src": "/images/hero/desktop/hero-2.jpg",
       "height": 55893,
       "width": 21627
     },
     {
       "name": "hero-3.jpg",
-      "src": "/images/hero/hero-3.jpg",
+      "src": "/images/hero/desktop/hero-3.jpg",
       "height": 31741,
       "width": 62617
     },
     {
       "name": "hero-4.jpg",
-      "src": "/images/hero/hero-4.jpg",
+      "src": "/images/hero/desktop/hero-4.jpg",
       "height": 31741,
       "width": 62617
     },
     {
       "name": "hero-5.jpg",
-      "src": "/images/hero/hero-5.jpg",
+      "src": "/images/hero/desktop/hero-5.jpg",
       "height": 7816,
       "width": 46226
+    }
+  ],
+  "heroMobile": [
+    {
+      "name": "hero-3.jpg",
+      "src": "/images/hero/mobile/hero-3.jpg",
+      "height": 40443,
+      "width": 57311
     }
   ],
   "about": [

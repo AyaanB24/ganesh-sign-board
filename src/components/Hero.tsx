@@ -36,8 +36,40 @@ export function Hero() {
   const reduced = useReducedMotion()
   const sectionRef = useRef<HTMLElement>(null)
   const inView = useInView(sectionRef, { threshold: 0.25 })
-  const count = slides.length
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768)
+
+  // Build slides based on screen size
+  const heroSlides: Slide[] = (() => {
+    // Use separate desktop/mobile images if available
+    if (isMobile && media.heroMobile?.length) {
+      return media.heroMobile.map((img) => ({
+        key: `mobile-${img.name}`,
+        src: img.src,
+        width: img.width,
+        height: img.height,
+        focalDesktop: 'center',
+        focalMobile: 'center',
+        fit: 'cover' as const,
+      }))
+    }
+    
+    if (!isMobile && media.heroDesktop?.length) {
+      return media.heroDesktop.map((img) => ({
+        key: `desktop-${img.name}`,
+        src: img.src,
+        width: img.width,
+        height: img.height,
+        focalDesktop: 'center',
+        focalMobile: 'center',
+        fit: 'cover' as const,
+      }))
+    }
+    
+    // Fall back to default hero images
+    return slides
+  })()
+
+  const count = heroSlides.length
 
   const [pos, setPos] = useState({ index: 0, prev: -1 })
   const [userPaused, setUserPaused] = useState(false)
@@ -100,7 +132,7 @@ export function Hero() {
     >
       {/* Background slideshow */}
       <div className="absolute inset-0" style={{ opacity: 1 }}>
-        {slides.map((s, i) => {
+        {heroSlides.map((s, i) => {
           const isActive = i === pos.index
           const alt = i === 0 ? t.hero.altShop : t.hero.altWork
           const focal = isMobile ? s.focalMobile : s.focalDesktop
@@ -382,7 +414,7 @@ export function Hero() {
             transition={{ duration: 0.8, ease: 'easeOut', delay: 0.5 }}
             className="flex items-center gap-2"
           >
-            {slides.map((s, i) => (
+            {heroSlides.map((s, i) => (
               <button
                 key={s.key}
                 type="button"

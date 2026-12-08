@@ -13,6 +13,8 @@ export interface MediaReel {
 }
 interface Manifest {
   hero: MediaImage[]
+  heroDesktop?: MediaImage[]
+  heroMobile?: MediaImage[]
   about: MediaImage[]
   products: Record<string, MediaImage[]>
   reels: MediaReel[]

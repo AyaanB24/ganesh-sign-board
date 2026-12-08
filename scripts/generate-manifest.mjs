@@ -86,7 +86,19 @@ export function generateManifest(root = defaultRoot) {
     return { name, src: url('reels', name), poster: poster ? url('thumbnails', poster) : null }
   })
 
-  const manifest = { hero: images('hero'), about: images('about'), products, reels }
+  // Support separate desktop and mobile hero images
+  const heroDesktop = images('hero', 'desktop')
+  const heroMobile = images('hero', 'mobile')
+  const heroDefault = heroDesktop.length > 0 || heroMobile.length > 0 ? [] : images('hero')
+
+  const manifest = {
+    hero: heroDefault,
+    heroDesktop: heroDesktop,
+    heroMobile: heroMobile,
+    about: images('about'),
+    products,
+    reels
+  }
   const out = path.join(root, 'src', 'data', 'media-manifest.json')
   fs.mkdirSync(path.dirname(out), { recursive: true })
   const json = JSON.stringify(manifest, null, 2) + '\n'
@@ -97,7 +109,8 @@ export function generateManifest(root = defaultRoot) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const m = generateManifest()
   const productCount = Object.values(m.products).reduce((n, a) => n + a.length, 0)
+  const heroCount = m.hero.length || (m.heroDesktop.length + m.heroMobile.length)
   console.log(
-    `[media] hero: ${m.hero.length}, about: ${m.about.length}, product photos: ${productCount}, reels: ${m.reels.length}`,
+    `[media] hero: ${heroCount}, about: ${m.about.length}, product photos: ${productCount}, reels: ${m.reels.length}`,
   )
 }
