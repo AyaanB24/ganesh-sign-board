@@ -1,4 +1,4 @@
-export const mr = {
+  export const mr = {
   meta: {
     title: 'गणेश आर्ट — साईन बोर्ड व कार्व्हिंग, इस्लामपूर',
     description:
