@@ -126,8 +126,8 @@ export function Hero() {
       onPointerCancel={endPointer}
       style={{ 
         opacity: 1,
-        minHeight: isMobile ? '100vh' : '100vh',
-        height: isMobile ? 'auto' : '100vh'
+        minHeight: '100vh',
+        height: '100vh'
       }}
     >
       {/* Background slideshow */}
